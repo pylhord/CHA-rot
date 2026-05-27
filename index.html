@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Date Invite 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(to bottom,#ffe4ec,#ffd6e7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  padding:20px;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:white;
+  border-radius:30px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  position:relative;
+  z-index:10;
+}
+
+h1,h2{
+  color:#ff4f8b;
+  margin-bottom:15px;
+}
+
+p{
+  color:#666;
+  margin-bottom:20px;
+}
+
+button{
+  border:none;
+  padding:14px 24px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin:5px;
+}
+
+.yes-btn,
+.next-btn,
+.confirm-btn,
+.restart-btn{
+  background:#ff4f8b;
+  color:white;
+}
+
+.no-btn{
+  background:white;
+  border:2px solid #ff4f8b;
+  color:#ff4f8b;
+  position:relative;
+}
+
+.emoji{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+input,
+select{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ffc1d6;
+  margin-top:8px;
+  margin-bottom:20px;
+  font-size:16px;
+}
+
+.summary{
+  background:#fff0f5;
+  padding:20px;
+  border-radius:20px;
+  text-align:left;
+  margin-top:20px;
+}
+
+.summary h3{
+  color:#999;
+  font-size:12px;
+  margin-bottom:5px;
+  text-transform:uppercase;
+}
+
+.hearts{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  color:#ffb6c1;
+  animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-20px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+  <div id="step0">
+    <div class="emoji">💌</div>
+
+    <h1>Will you go on a date with me?</h1>
+
+    <p>I made this little website just for you ✨</p>
+
+    <button class="yes-btn" onclick="nextStep(1)">
+      Yes 💖
+    </button>
+
+    <button
+      class="no-btn"
+      id="noBtn"
+      onmouseover="moveButton()">
+      No 😢
+    </button>
+  </div>
+
+  <div id="step1" class="hidden">
+    <div class="emoji">🎉</div>
+
+    <h2>NO WAY... YES WAY!! 🥹</h2>
+
+    <p>I had a whole speech prepared if you said no 😭</p>
+
+    <button class="next-btn" onclick="nextStep(2)">
+      okay okay →
+    </button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <div class="emoji">💕</div>
+
+    <h2>So... when are you free?</h2>
+
+    <label>Pick a day</label>
+
+    <input type="date" id="dateInput">
+
+    <label>Choose a time</label>
+
+    <select id="timeInput">
+      <option>5:00 PM</option>
+      <option>6:00 PM</option>
+      <option selected>7:00 PM</option>
+      <option>8:00 PM</option>
+      <option>9:00 PM</option>
+    </select>
+
+    <button class="confirm-btn" onclick="confirmDate()">
+      Confirm date 💘
+    </button>
+  </div>
+
+  <div id="step3" class="hidden">
+    <div class="emoji">💖</div>
+
+    <h2>It's a date!</h2>
+
+    <div class="summary">
+      <h3>When</h3>
+
+      <p id="finalDate"></p>
+
+      <h3>Mission</h3>
+
+      <p>Have the cutest date ever ✨</p>
+    </div>
+
+    <button class="restart-btn" onclick="restart()">
+      Start Again
+    </button>
+  </div>
+
+</div>
+
+<script>
+function nextStep(step){
+  var sections=document.querySelectorAll(".card > div");
+
+  for(var i=0;i<sections.length;i++){
+    sections[i].classList.add("hidden");
+  }
+
+  document.getElementById("step"+step).classList.remove("hidden");
+}
+
+function moveButton(){
+  var btn=document.getElementById("noBtn");
+
+  var x=Math.random()*200-100;
+  var y=Math.random()*100-50;
+
+  btn.style.transform="translate("+x+"px,"+y+"px)";
+}
+
+function confirmDate(){
+  var date=document.getElementById("dateInput").value;
+  var time=document.getElementById("timeInput").value;
+
+  if(date===""){
+    date="No date selected";
+  }
+
+  document.getElementById("finalDate").innerHTML=
+    "📅 "+date+"<br>⏰ "+time;
+
+  nextStep(3);
+}
+
+function restart(){
+  nextStep(0);
+}
+
+var heartsContainer=document.getElementById("hearts");
+
+for(var i=0;i<20;i++){
+
+  var heart=document.createElement("div");
+
+  heart.className="heart";
+  heart.innerHTML="❤";
+
+  heart.style.left=Math.random()*100+"%";
+  heart.style.top=Math.random()*100+"%";
+  heart.style.fontSize=(Math.random()*20+12)+"px";
+  heart.style.animationDelay=(i*0.2)+"s";
+
+  heartsContainer.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
